@@ -13,6 +13,7 @@ import {
   sliceFrameworkListDocsTool,
   sliceFrameworkSearchDocsTool
 } from "./tools/catalog-docs.js";
+import { sliceInspectRuntimeTool } from "./tools/inspect-runtime.js";
 
 const server = new FastMCP({
   name: "Slice.js Documentation MCP",
@@ -29,6 +30,7 @@ server.addTool(sliceFrameworkGetDocTool);
 server.addTool(sliceComponentsListDocsTool);
 server.addTool(sliceComponentsSearchDocsTool);
 server.addTool(sliceComponentsGetDocTool);
+server.addTool(sliceInspectRuntimeTool);
 
 server.start({
   transportType: "stdio",
