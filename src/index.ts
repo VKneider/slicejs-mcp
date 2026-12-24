@@ -17,7 +17,7 @@ import { sliceInspectRuntimeTool } from "./tools/inspect-runtime.js";
 
 const server = new FastMCP({
   name: "Slice.js Documentation MCP",
-  version: "1.2.0",
+  version: "1.3.0",
 });
 
 server.addTool(listDocsTool);
