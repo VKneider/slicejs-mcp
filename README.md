@@ -9,6 +9,7 @@ An MCP (Model Context Protocol) server that provides access to Slice.js document
 - **Full-Text Search**: Search across all documentation with keyword matching
 - **Content Retrieval**: Fetch specific documentation pages or the complete documentation bundle
 - **Lazy Initialization**: Docs structure is loaded on-demand when first needed
+- **Live Runtime Inspection**: Inspect a locally running `slice dev` app via `slice_inspect_runtime` over the localhost-only `/@slice-inspect` SSE bridge (automatically redacted)
 
 ## Installation
 
@@ -109,6 +110,23 @@ The catalog manifest is expected at:
 ```text
 https://raw.githubusercontent.com/VKneider/slicejs-components/master/agent/docs-manifest.json
 ```
+
+### Live runtime inspection tool (dev mode)
+
+- `slice_inspect_runtime`
+
+Queries `http://127.0.0.1:<port>/@slice-inspect` on a locally running `slice dev` server over its active `/@slice-hmr` SSE tab and returns a live, automatically redacted `slice.inspect()` snapshot (current route/params/query, active theme & locale, mounted component counts & optional hierarchy tree, memory-leak `orphans`, redacted contexts, `recentErrors`, and optional `recentLogs`/`recentEvents`).
+
+**Parameters:**
+- `port` (number, optional, default `3001`): Local port (`1..65535`).
+- `host` (`"127.0.0.1"` | `"localhost"`, optional, default `"127.0.0.1"`): Loopback host only.
+- `includeTree` (boolean, optional, default `false`): Include mounted component tree.
+- `includeLogs` (boolean, optional, default `false`): Include recent redacted `slice.logger` entries.
+- `includeEvents` (boolean, optional, default `false`): Include recent recorded `EventManager` emits.
+- `logLimit` (number, optional, default `50`): Max logs (`1..500`).
+- `timeoutMs` (number, optional, default `3000`): Browser response timeout (`200..10000`).
+
+Strictly localhost-only; returns HTTP `404` in production builds.
 
 ## Examples
 
