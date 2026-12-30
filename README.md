@@ -2,6 +2,8 @@
 
 An MCP (Model Context Protocol) server that provides access to Slice.js documentation from the official GitHub repository. This server allows AI assistants and tools to query, search, and retrieve documentation seamlessly.
 
+By [Victor Kneider](https://vkneider.dev) (`vkneider.dev`).
+
 ## Features
 
 - **Dynamic Documentation Discovery**: Automatically discovers and indexes all documentation files from the GitHub repo
@@ -214,3 +216,7 @@ Contributions welcome! Please ensure:
 ## License
 
 MIT
+
+## Author
+
+Created and maintained by [Victor Kneider](https://vkneider.dev) (`vkneider.dev`) · [@VKneider](https://github.com/VKneider)
